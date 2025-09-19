@@ -1,0 +1,13 @@
+ cd predict-device-failure
+ python-m venv venv
+ source venv/bin/activate
+ # macOS / Linux
+ 2
+# Windows
+ .\venv\Scripts\activate
+ pip install--upgrade pip
+ pip install pandas numpy scikit-learn joblib simple-salesforce python
+dotenv requests
+ pip freeze > requirements.txt
+ git init
+ echo "venv/\n__pycache__/\n*.pyc\n.env" > .gitignor
