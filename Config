@@ -1,0 +1,121 @@
+# Medical Equipment Failure Prediction - Configuration
+
+# Data Configuration
+data:
+  raw_data_path: "data/raw/"
+  processed_data_path: "data/processed/"
+  synthetic_data_path: "data/synthetic/"
+  
+# Equipment Types
+equipment_types:
+  - ventilator
+  - mri_scanner
+  - patient_monitor
+  - infusion_pump
+  - defibrillator
+  - x_ray_machine
+  - ultrasound
+  - ct_scanner
+
+# Sensor Configuration
+sensors:
+  ventilator:
+    - temperature
+    - pressure
+    - flow_rate
+    - volume
+    - oxygen_concentration
+    - alarm_frequency
+    - power_consumption
+    - vibration
+  
+  mri_scanner:
+    - magnetic_field_strength
+    - rf_power
+    - gradient_coil_temperature
+    - helium_level
+    - power_consumption
+    - vibration
+    - cooling_system_pressure
+    
+  patient_monitor:
+    - display_brightness
+    - button_response_time
+    - signal_quality
+    - power_consumption
+    - internal_temperature
+    - memory_usage
+    
+  infusion_pump:
+    - motor_current
+    - pressure_sensor
+    - flow_accuracy
+    - battery_level
+    - occlusion_detection
+    - power_consumption
+
+# Model Configuration
+models:
+  random_forest:
+    n_estimators: 100
+    max_depth: 10
+    random_state: 42
+    
+  xgboost:
+    n_estimators: 100
+    learning_rate: 0.1
+    max_depth: 6
+    random_state: 42
+    
+  lstm:
+    sequence_length: 24
+    hidden_units: 50
+    dropout_rate: 0.2
+    epochs: 100
+    batch_size: 32
+
+# Feature Engineering
+features:
+  rolling_window_sizes: [6, 12, 24, 48]  # hours
+  statistical_features:
+    - mean
+    - std
+    - min
+    - max
+    - median
+    - percentile_25
+    - percentile_75
+  
+# Monitoring Configuration
+monitoring:
+  prediction_threshold: 0.7
+  alert_threshold: 0.8
+  maintenance_window_hours: 72
+  
+# Database Configuration
+database:
+  type: "sqlite"  # or "postgresql", "mysql"
+  path: "data/medical_equipment.db"
+  
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/medical_prediction.log"
+  
+# Dashboard Configuration
+dashboard:
+  host: "localhost"
+  port: 8050
+  debug: true
+  
+# Alert Configuration
+alerts:
+  email:
+    enabled: true
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    sender_email: "alerts@hospital.com"
+    recipients:
+      - "maintenance@hospital.com"
+      - "biomedical@hospital.com"
